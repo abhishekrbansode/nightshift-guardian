@@ -1,0 +1,10 @@
+.env
+node_modules/
+dist/
+coverage/
+.scanwork/
+.scannerwork/
+/state/
+/runs/
+/MORNING_REPORT.md
+/morning-report.html
