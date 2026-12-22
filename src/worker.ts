@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { cp, mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { join } from 'node:path';
+import { homedir } from 'node:os';
+import { delimiter, join } from 'node:path';
 import { CommandSubagentRunner, createShellSubagentProfile, LocalSandbox } from '@future-agi/omega-core';
 import { askWorkerModel } from './crew.js';
 import { atomicWrite } from './journal.js';
@@ -42,7 +43,11 @@ function parseReplacement(text: string): string | undefined {
 
 async function tirionProposal(scratch: string, prompt: string): Promise<string> {
   return withScratch(scratch, 'tirion', async path => {
+    const home = homedir();
+    const searchPath = new Set((process.env.PATH ?? '').split(delimiter).filter(Boolean));
+    searchPath.add(join(home, '.local', 'bin'));
     const profile = createShellSubagentProfile({ id: 'tirion', name: 'Tirion headless',
+      env: { HOME: home, PATH: [...searchPath].join(delimiter) },
       command: 'tirion', args: ['--prompt', prompt, '--access', 'manual',
         '--prompt-permission-mode', 'fail-on-ask', '--timeout', '110', '--ephemeral'], timeoutMs: 120_000 });
     const result = await new CommandSubagentRunner().run({ task: 'Propose a bounded text replacement', stdin: '',

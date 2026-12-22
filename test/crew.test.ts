@@ -1,4 +1,4 @@
-import { appendFile, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { html, markdown } from '../src/briefer.js';
@@ -67,9 +67,20 @@ describe('Worker', () => {
   it('falls back to the Omega model when headless Tirion reports quota exhaustion', async () => {
     const options = await fixture();
     // A local stand-in exercises Omega's subprocess adapter without calling a paid provider.
-    const bin = join(options.home, 'tirion');
-    await writeFile(bin, '#!/bin/sh\n[ "$1" = "--prompt" ] || exit 2\necho "quota exhausted" >&2\nexit 1\n', { mode: 0o700 });
-    vi.stubEnv('PATH', `${options.home}:${process.env.PATH}`);
+    const bin = join(options.home, '.local', 'bin');
+    await mkdir(bin, { recursive: true });
+    const script = [
+      '#!/bin/sh',
+      '[ "$1" = "--prompt" ] && [ -d "$HOME/.local/bin" ] || exit 2',
+      'case "$PWD" in "$HOME"/state/scratch/tirion-*) ;; *) exit 2 ;; esac',
+      '[ -z "${NIGHTSHIFT_PARENT_ONLY+x}" ] || exit 2',
+      'echo "quota exhausted" >&2',
+      'exit 1',
+    ].join('\n');
+    await writeFile(join(bin, 'tirion'), script, { mode: 0o700 });
+    vi.stubEnv('HOME', options.home);
+    vi.stubEnv('PATH', '/usr/bin:/bin');
+    vi.stubEnv('NIGHTSHIFT_PARENT_ONLY', 'not inherited');
     vi.stubEnv('OMEGA_MODEL', 'openai:test-model');
     const model = vi.spyOn(crew, 'askWorkerModel').mockResolvedValue('{"replacement":"Math.ceil(parcel.weightKg)"}');
     try {

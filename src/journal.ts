@@ -45,7 +45,9 @@ export async function saveJson(path: string, value: unknown): Promise<void> {
 
 export async function log(path: string, message: string): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
-  await appendFile(path, `${new Date().toISOString()} ${message}\n`);
+  const line = `${new Date().toISOString()} ${message}\n`;
+  await appendFile(path, line);
+  if (process.env.VITEST === undefined) process.stdout.write(line);
 }
 
 export async function withRunLock<T>(path: string, run: () => Promise<T>): Promise<T> {
