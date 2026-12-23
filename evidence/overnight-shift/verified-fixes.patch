@@ -1,0 +1,31 @@
+diff --git a/target-app/src/dispatch.ts b/target-app/src/dispatch.ts
+index ed3f2a0..3a251c9 100644
+--- a/target-app/src/dispatch.ts
++++ b/target-app/src/dispatch.ts
+@@ -5,16 +5,16 @@ export interface Parcel {
+ 
+ export function estimateFeeCents(parcel: Parcel): number {
+   const base = parcel.zone === 'metro' ? 500 : 800;
+-  const billableKg = Math.floor(parcel.weightKg);
++  const billableKg = Math.ceil(parcel.weightKg);
+   return base + 125 * billableKg;
+ }
+ 
+ export function canDispatch(hour: number, cutoffHour: number): boolean {
+-  return hour <= cutoffHour;
++  return hour < cutoffHour;
+ }
+ 
+ export function normalizeTrackingCode(code: string): string {
+-  return code.trim().trim().toUpperCase();
++  return code.trim().toUpperCase();
+ }
+ 
+ export function dispatchLabel(express: boolean): string {
+@@ -27,6 +27,5 @@ export function dispatchLabel(express: boolean): string {
+ 
+ export function parcelCapacity(limit: number, loaded: number): number {
+   const remaining = limit - loaded;
+-  const reserved = loaded * 0.05;
+   return Math.max(0, remaining);
+ }

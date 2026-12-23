@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Morning Briefing | NightShift Guardian</title><style>
+:root{color-scheme:dark;--ink:#eef5ff;--muted:#a5b7cd;--panel:#121d2d;--edge:#2a3b51;
+  --teal:#77f2c1;--blue:#95caff;--amber:#ffd08a;--red:#ffacb5;
+  background:#0a111d;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#192e45 0,transparent 40rem)}
+.shell{width:min(76rem,calc(100% - 2.5rem));margin:auto}header{padding:clamp(2.7rem,8vw,6.5rem) 0 1.3rem}
+h1,h2,h3,p,dl,pre{margin:0}p,li,dd{color:var(--muted)}h1{font-size:clamp(2.5rem,7vw,5.6rem);line-height:.98;
+  letter-spacing:-.065em;margin:.55rem 0 1.15rem;text-wrap:balance}h2{font-size:1.55rem;line-height:1.2;letter-spacing:-.025em}
+h3{font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}.eyebrow,.section-id,.label,.metric dt{
+  font-size:.72rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.eyebrow,.section-id{color:var(--teal)}
+.summary{max-width:65ch;font-size:clamp(1rem,2.2vw,1.25rem);color:#c6d5e8}.timing{margin-top:1.5rem;display:flex;
+  flex-wrap:wrap;gap:.85rem 2rem;border-top:1px solid var(--edge);padding-top:1rem}.timing dt{color:var(--muted)}
+.timing dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:.65rem;padding:0;margin:1rem 0 2.75rem;list-style:none}.metric,.card,.status,details{background:var(--panel);
+  border:1px solid var(--edge);border-radius:.9rem}.metric{padding:.85rem 1rem}.metric dt{min-height:2.35em;color:var(--muted)}
+.metric dd{margin:.2rem 0 0}.pill{border:1px solid currentColor;border-radius:999px;padding:.12rem .55rem;
+  display:inline-block;font-size:.76rem;font-weight:680;color:var(--blue);overflow-wrap:anywhere}.metric .pill{
+  font:650 1.3rem/1.25 ui-monospace,monospace;padding:.24rem .6rem}.ok{color:var(--teal)}.warn{color:var(--amber)}
+.off{color:var(--muted)}.section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem 1rem;margin:0 0 .85rem}
+.section-head .ledger{margin-left:auto;font-size:.85rem}.section{margin:0 0 2.5rem}.grid,.status-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.status{padding:1.15rem;min-width:0;overflow-wrap:anywhere}.card{border-left:2px solid var(--teal)}
+.card.rejected{border-left-color:var(--amber)}.card-head{display:flex;align-items:baseline;justify-content:space-between;
+  flex-wrap:wrap;gap:.45rem 1rem}.card .meta,.card .detail{margin-top:.6rem;font-size:.9rem}.detail{white-space:pre-wrap}
+.status .pill{margin:.7rem 0}.status p+p{margin-top:.45rem}.status ul{margin:0;padding-left:1.2rem}.status li+li{margin-top:.4rem}
+code,pre,time{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}.diff,.audit{border:1px solid var(--edge);
+  border-radius:.55rem;background:#080f19;overflow:auto}.diff{margin-top:.85rem}.diff span{display:block;padding:.18rem .6rem}
+.diff .del{color:var(--red);background:#321e2a}.diff .add{color:var(--teal);background:#142c28}.checklist{margin:.7rem 0 0;padding:0;list-style:none}
+.checklist li{display:flex;gap:.7rem}.checklist li+li{margin-top:.4rem}.checklist li::before{content:"";border:1px solid var(--teal);
+  border-radius:.2rem;width:.75rem;height:.75rem;flex:none;margin-top:.45em}details{margin-top:1rem;padding:.8rem 1rem}
+summary{cursor:pointer;font-weight:650;color:var(--blue)}summary:focus-visible{outline:2px solid var(--teal);outline-offset:.25rem}
+.audit{margin-top:.75rem;padding:.8rem;max-height:26rem}aside{margin-bottom:2.5rem}footer{padding:1rem 0 2.5rem;color:var(--muted);font-size:.85rem}
+@media(max-width:53rem){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.status-grid{grid-template-columns:1fr}}
+@media(max-width:36rem){.shell{width:calc(100% - 1.5rem)}.metrics,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:1fr}.section-head .ledger{margin-left:0}}
+@media print{:root{color-scheme:light;--ink:#142034;--muted:#304058;--panel:#fff;--edge:#aab7c9;--teal:#14614a;
+  --blue:#234d76;--amber:#79500d;--red:#7b2639;background:#fff}body,.diff,.audit{background:#fff}.summary{color:var(--muted)}
+  .diff .del{background:#fceff3}.diff .add{background:#eef8f2}.shell{width:100%}header{padding-top:.5rem}.card,.metric,.status{break-inside:avoid}}
+</style></head>
+<body><header class="shell"><p class="eyebrow">NightShift Guardian / overnight engineering report</p>
+<h1>Good Morning Briefing</h1><p class="summary">Vitest verified 4 fixes, and the Worker left 2 rejected attempts unapplied. The audit log records 14 completed patrols; the checkpoint records 0 crash recovery events.</p><dl class="timing">
+  <div><dt class="label">Shift started (UTC)</dt><dd><time>2026-12-22T17:23:28.220Z</time></dd></div>
+  <div><dt class="label">Latest log entry</dt><dd><time>2026-12-22T23:54:24.203Z</time></dd></div>
+  <div><dt class="label">Elapsed through latest entry</dt><dd>6h 30m</dd></div>
+</dl></header>
+<main class="shell">
+<dl class="metrics" aria-label="Shift at a glance">
+  <div class="metric"><dt>Verified Fixes</dt><dd><span class="pill ok">4</span></dd></div>
+  <div class="metric"><dt>Guardrail Rollbacks</dt><dd><span class="pill warn">2</span></dd></div>
+  <div class="metric"><dt>Patrol Cycles</dt><dd><span class="pill ">14</span></dd></div>
+  <div class="metric"><dt>Crash Recoveries</dt><dd><span class="pill off">0</span></dd></div>
+  <div class="metric"><dt>Human Review</dt><dd><span class="pill off">0</span></dd></div>
+</dl>
+<section class="section"><div class="section-head"><span class="section-id">01 / Repairs</span><h2>Verified Fixes</h2>
+  <p class="ledger">4 verified · 2 rejected</p></div>
+  <div class="grid"><article class="card">
+  <div class="card-head"><h3>Bill each started kilogram</h3><span class="pill ">Tirion</span></div>
+  <p class="meta"><code>src/dispatch.ts</code></p>
+  <p class="detail"><strong>Vitest verification:</strong> Tirion returned a replacement. Tests  6 passed (6)</p>
+  <pre class="diff" aria-label="Before and after recipe diff"><code><span class="del">- Math.floor(parcel.weightKg)</span><span class="add">+ Math.ceil(parcel.weightKg)</span></code></pre>
+</article>
+<article class="card">
+  <div class="card-head"><h3>Defer parcels at the exact cutoff</h3><span class="pill ">Tirion</span></div>
+  <p class="meta"><code>src/dispatch.ts</code></p>
+  <p class="detail"><strong>Vitest verification:</strong> Tirion returned a replacement. Tests  6 passed (6)</p>
+  <pre class="diff" aria-label="Before and after recipe diff"><code><span class="del">- hour &lt;= cutoffHour</span><span class="add">+ hour &lt; cutoffHour</span></code></pre>
+</article>
+<article class="card">
+  <div class="card-head"><h3>Remove redundant trimming of tracking labels</h3><span class="pill ">Tirion</span></div>
+  <p class="meta"><code>src/dispatch.ts</code></p>
+  <p class="detail"><strong>Vitest verification:</strong> Tirion returned a replacement. Tests  5 passed (5)</p>
+  <pre class="diff" aria-label="Before and after recipe diff"><code><span class="del">- code.trim().trim()</span><span class="add">+ code.trim()</span></code></pre>
+</article>
+<article class="card">
+  <div class="card-head"><h3>Remove unused capacity reservation</h3><span class="pill ">Tirion</span></div>
+  <p class="meta"><code>src/dispatch.ts</code></p>
+  <p class="detail"><strong>Vitest verification:</strong> Tirion returned a replacement. Tests  5 passed (5)</p>
+  <pre class="diff" aria-label="Before and after recipe diff"><code><span class="del">-   const reserved = loaded * 0.05;</span></code></pre>
+</article></div></section>
+<section class="section"><div class="section-head"><span class="section-id">02 / Guardrails</span><h2>Rejected / Rolled Back</h2></div>
+  <div class="grid"><article class="card rejected">
+  <div class="card-head"><h3>Simplify the priority-label branch</h3><span class="pill ">Tirion</span></div>
+  <p class="meta"><code>src/dispatch.ts</code></p>
+  <p class="detail"><strong>Why it was not applied:</strong> Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged.</p>
+  <p class="meta"><span class="pill ok">Live source untouched</span> <span>by the Worker</span></p>
+</article>
+<article class="card rejected">
+  <div class="card-head"><h3>Cover capacity when the warehouse is overloaded</h3><span class="pill ">Tirion</span></div>
+  <p class="meta"><code>test/dispatch.test.ts</code></p>
+  <p class="detail"><strong>Why it was not applied:</strong> Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged.</p>
+  <p class="meta"><span class="pill ok">Live source untouched</span> <span>by the Worker</span></p>
+</article></div></section>
+<section class="section"><div class="section-head"><span class="section-id">03 / Handoff</span><h2>Shift Status</h2></div>
+  <div class="status-grid">
+  <article class="status"><h3>Crash Recovery</h3><span class="pill off">None recorded</span>
+  <p>No crash recovery events recorded.</p></article>
+  <article class="status"><h3>SonarQube Cloud &amp; Local Checks</h3><span class="pill ">Scan status</span>
+  <p>0 open issue records fetched; quality gate not checked.</p><p><strong>Local baseline:</strong> Tests  5 passed (5)</p><p>Local fixes do not close cloud issues until reanalysis.</p></article>
+  <article class="status"><h3>Human Approval</h3><span class="pill off">None requested</span>
+  <p>No approval items recorded in the checkpoint.</p></article></div></section>
+<aside class="status"><h2>Next Morning Actions</h2><ul class="checklist">
+    <li>Inspect <code>git diff -- target-app</code> before accepting the verified edits.</li><li>Review the 2 rolled-back items manually before attempting a broader fix.</li>
+    <li>Run SonarQube Cloud reanalysis on the revision you intend to keep and check its quality gate.</li>
+  </ul></aside>
+<section class="section"><div class="section-head"><span class="section-id">04 / Evidence</span><h2>Patrol Audit</h2></div>
+  <details><summary>Patrol audit log · 90 lines</summary>
+  <pre class="audit" tabindex="0"><code>2026-12-22T17:23:28.228Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Shift queued.
+2026-12-22T17:23:28.233Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T17:23:29.124Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing fractional-weight · Starting bounded repair.
+2026-12-22T17:23:35.714Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing fractional-weight · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:23:36.741Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing fractional-weight · Tests  6 passed (6)
+2026-12-22T17:23:36.809Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified fractional-weight · Tirion returned a replacement. Tests 6 passed (6)
+2026-12-22T17:23:36.824Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing cutoff-boundary · Starting bounded repair.
+2026-12-22T17:23:44.869Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing cutoff-boundary · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:23:45.720Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing cutoff-boundary · Tests  6 passed (6)
+2026-12-22T17:23:45.731Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified cutoff-boundary · Tirion returned a replacement. Tests 6 passed (6)
+2026-12-22T17:23:45.736Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing tracking-trim · Starting bounded repair.
+2026-12-22T17:23:52.383Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing tracking-trim · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:23:53.045Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing tracking-trim · Tests  5 passed (5)
+2026-12-22T17:23:53.057Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified tracking-trim · Tirion returned a replacement. Tests 5 passed (5)
+2026-12-22T17:23:53.069Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing label-branch · Starting bounded repair.
+2026-12-22T17:23:59.493Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 rolled_back label-branch · Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged.
+2026-12-22T17:23:59.498Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing unused-reservation · Starting bounded repair.
+2026-12-22T17:24:06.248Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing unused-reservation · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:24:06.924Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing unused-reservation · Tests  5 passed (5)
+2026-12-22T17:24:06.939Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified unused-reservation · Tirion returned a replacement. Tests 5 passed (5)
+2026-12-22T17:24:06.944Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing overcapacity-test · Starting bounded repair.
+2026-12-22T17:24:14.534Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 rolled_back overcapacity-test · Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged.
+2026-12-22T17:24:14.539Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T17:24:14.556Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T17:24:14.585Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T17:54:14.657Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T17:54:14.663Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T17:54:15.267Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T17:54:15.288Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T17:54:15.303Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T18:24:15.402Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T18:24:15.407Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T18:24:16.002Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T18:24:16.045Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T18:24:16.079Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T18:54:16.164Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T18:54:16.167Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T18:54:16.737Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T18:54:16.752Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T18:54:16.774Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T19:24:16.864Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T19:24:16.869Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T19:24:17.487Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T19:24:17.505Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T19:24:17.523Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T19:54:17.587Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T19:54:17.592Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T19:54:18.136Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T19:54:18.152Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T19:54:18.172Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T20:24:18.268Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T20:24:18.273Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T20:24:18.814Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T20:24:18.829Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T20:24:18.845Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T20:54:18.940Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T20:54:18.945Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T20:54:19.849Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T20:54:19.864Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T20:54:19.878Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T21:24:19.974Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T21:24:19.979Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T21:24:20.610Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T21:24:20.624Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T21:24:20.642Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T21:54:20.739Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T21:54:20.744Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T21:54:21.368Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T21:54:21.386Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T21:54:21.401Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T22:24:21.499Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T22:24:21.504Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T22:24:22.110Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T22:24:22.128Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T22:24:22.144Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T22:54:22.244Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T22:54:22.250Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T22:54:22.783Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T22:54:22.798Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T22:54:22.816Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T23:24:22.876Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T23:24:22.881Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T23:24:23.469Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T23:24:23.485Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T23:24:23.502Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T23:54:23.601Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T23:54:23.606Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T23:54:24.154Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T23:54:24.178Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T23:54:24.203Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.</code></pre></details></section>
+</main><footer class="shell">Source: shift checkpoint and matching audit-log entries. Diffs show the recorded fixes’ recipe spans.</footer>
+</body></html>

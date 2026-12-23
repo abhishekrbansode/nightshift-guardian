@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "id": "15fea3c2-d6c8-4b45-9da5-ce5feee003e1",
+  "phase": "reported",
+  "created": "2026-12-22T17:23:28.220Z",
+  "deadline": 1797985408220,
+  "intervalMs": 1800000,
+  "nextTick": 1797985464194,
+  "pending": [],
+  "attempts": [
+    {
+      "finding": {
+        "id": "fractional-weight",
+        "title": "Bill each started kilogram",
+        "file": "src/dispatch.ts",
+        "sonarKeys": []
+      },
+      "outcome": "verified",
+      "engine": "Tirion",
+      "detail": "Tirion returned a replacement. Tests  6 passed (6)"
+    },
+    {
+      "finding": {
+        "id": "cutoff-boundary",
+        "title": "Defer parcels at the exact cutoff",
+        "file": "src/dispatch.ts",
+        "sonarKeys": []
+      },
+      "outcome": "verified",
+      "engine": "Tirion",
+      "detail": "Tirion returned a replacement. Tests  6 passed (6)"
+    },
+    {
+      "finding": {
+        "id": "tracking-trim",
+        "title": "Remove redundant trimming of tracking labels",
+        "file": "src/dispatch.ts",
+        "sonarKeys": []
+      },
+      "outcome": "verified",
+      "engine": "Tirion",
+      "detail": "Tirion returned a replacement. Tests  5 passed (5)"
+    },
+    {
+      "finding": {
+        "id": "label-branch",
+        "title": "Simplify the priority-label branch",
+        "file": "src/dispatch.ts",
+        "sonarKeys": []
+      },
+      "outcome": "rolled_back",
+      "engine": "Tirion",
+      "detail": "Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged."
+    },
+    {
+      "finding": {
+        "id": "unused-reservation",
+        "title": "Remove unused capacity reservation",
+        "file": "src/dispatch.ts",
+        "sonarKeys": []
+      },
+      "outcome": "verified",
+      "engine": "Tirion",
+      "detail": "Tirion returned a replacement. Tests  5 passed (5)"
+    },
+    {
+      "finding": {
+        "id": "overcapacity-test",
+        "title": "Cover capacity when the warehouse is overloaded",
+        "file": "test/dispatch.test.ts",
+        "sonarKeys": []
+      },
+      "outcome": "rolled_back",
+      "engine": "Tirion",
+      "detail": "Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged."
+    }
+  ],
+  "approvals": [],
+  "recoveries": [],
+  "scan": {
+    "sonar": "0 open issue records fetched; quality gate not checked.",
+    "local": "Tests  5 passed (5)",
+    "findings": [
+      {
+        "id": "label-branch",
+        "title": "Simplify the priority-label branch",
+        "file": "src/dispatch.ts",
+        "sonarKeys": []
+      },
+      {
+        "id": "overcapacity-test",
+        "title": "Cover capacity when the warehouse is overloaded",
+        "file": "test/dispatch.test.ts",
+        "sonarKeys": []
+      }
+    ],
+    "approvals": []
+  }
+}

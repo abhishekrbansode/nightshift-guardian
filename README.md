@@ -1,6 +1,28 @@
 # NightShift Guardian
 
-NightShift Guardian is a three-agent Omega crew that checks a warehouse dispatch library overnight, keeps only verified maintenance edits, and leaves a morning briefing. It never commits, pushes, or closes SonarQube issues.
+**Omega runs the overnight shift. Tirion proposes the fixes. The Morning Report shows exactly what passed, what was blocked, and what needs a human.** NightShift Guardian maintains a warehouse dispatch library without committing, pushing, or closing SonarQube issues.
+
+## Overnight Shift Proof (7-Hour Autonomous Run)
+
+- **14 automated patrols on a 30-minute cadence.** Started `2026-12-22T17:23:28Z`; the last patrol completed at `2026-12-22T23:54:24Z` (**6h 30m** across the audit log). The next patrol fell past the seven-hour deadline, so the scheduler's normal path was to wait for the deadline and exit. The log ends with a completed report and records **zero crashes or recoveries**; it does not capture a process exit code.
+- **4 headless Tirion fixes verified by Vitest:** `fractional-weight`, `cutoff-boundary`, `tracking-trim`, and `unused-reservation`.
+- **2 out-of-bounds proposals blocked by the allowlist:** `label-branch` and `overcapacity-test`. Neither ran or touched live source.
+
+**Start with the report:** [Morning Report (HTML)](evidence/overnight-shift/morning-report.html) · [Markdown](evidence/overnight-shift/MORNING_REPORT.md). The HTML puts the before/after diffs and exact Vitest receipts beside each verified fix, explains both rejections, and includes a collapsible timestamped audit trail.
+
+**Verify the run:** [Verified fixes patch](evidence/overnight-shift/verified-fixes.patch) · [Patrol log](evidence/overnight-shift/night-shift.log) · [Checkpoint](evidence/overnight-shift/checkpoint.json).
+
+`main` keeps `target-app/` at the pre-shift baseline so `npm run demo` works from a fresh install. The patch preserves the exact overnight edits; `npm run render-evidence` regenerates both reports from the saved checkpoint and log without modifying either input.
+
+## How Omega + Tirion Work Together
+
+| Layer | What it does |
+| --- | --- |
+| **Omega SDK — Scout, Worker, Morning Briefer** | Scout runs local tests and static checks and can read SonarQube Cloud issues. Worker delegates through Omega's `CommandSubagentRunner`, accepts only an exact allowlisted replacement, then runs Vitest on a staged copy before publishing. Morning Briefer turns the checkpoint and audit log into Markdown and standalone HTML. |
+| **Tirion — headless coding worker** | `tirion --prompt` runs in an isolated scratch directory with a filtered environment and fail-on-ask permissions. It returns a text proposal, not a patch applied to the working tree. A tool-free Omega model can be configured as a fallback for CLI, quota, or malformed-response failures. |
+| **NightShift runtime — durable supervision** | An atomic, fsynced JSON checkpoint records each step; an OS-backed SQLite lock prevents concurrent shifts against the same journal. A restart resumes from saved progress rather than replaying finished work. |
+
+The scratch directory and filtered environment are not a container sandbox. Run only a trusted Tirion binary and trusted local tests.
 
 ## Set up and run
 
@@ -25,17 +47,7 @@ npm run night-shift -- --hours 6 --interval-min 30
 
 Keep the host awake and the process running (for example, in `tmux`). The defaults are six hours and 30 minutes between scans, measured after each report. A scan already underway can finish after the window ends. Restart with the same command after an interruption; an unfinished shift keeps its existing deadline and cadence. Start with a clean checkout, avoid editing the target during the run, and review `git diff -- target-app` in the morning. Reports appear at the repo root, the checkpoint is `state/checkpoint.json`, and timestamped logs append to `runs/night-shift.log`.
 
-## What the crew does
-
-| Agent | Responsibility |
-| --- | --- |
-| **Scout** | Reads open issues for `abhishekrbansode_nightshift-guardian` with optional Bearer authentication. Runs the target suite and scans for six known findings: fractional billing, exact cutoff, repeated trimming, redundant Boolean comparison, unused reservation, and missing overload coverage. Only a known rule, file, and line can link a Sonar issue to an automatic edit; unmatched issues and failing baselines go to human review. A clean scan can find nothing. |
-| **Worker** | Uses Omega's `CommandSubagentRunner` to call `tirion --prompt` in an empty scratch directory with a filtered environment and fail-on-ask permissions. Tirion supplies a text proposal, not a working-tree patch. CLI, quota, and malformed-response failures fall back to a tool-free Omega model if configured. Only an exact preapproved text replacement for the detected span can be tested. The candidate runs in a fresh copy with the target Vitest suite, including focused regression assertions for the two behavior fixes. Rejected candidates never touch live files. |
-| **Morning Briefer** | Writes Markdown and self-contained HTML from the journal. Reports distinguish locally verified fixes, discarded attempts, recoveries, Sonar API status and human-review items. A locally verified fix does not mean the cloud issue is closed or the quality gate has passed. |
-
-The three roles execute journal steps through Omega SDK agents with a deterministic tool dispatcher; model inference is needed only for live proposals. The project installs Omega Core, SDK, and Memory from `@future-agi`, and uses TypeScript, tsx, Vitest, V8 coverage, Node file I/O and an OS-backed SQLite lock. Application recovery uses the explicit JSON journal, not conversation memory. The subprocess work directory and environment filtering are not a container sandbox; run only a trusted Tirion binary and trusted local tests.
-
-## Pull the plug
+## Pull the plug (`SIGKILL` recovery)
 
 1. Move any completed `runs/demo/` directory aside. In terminal A run `npm run demo -- --pause-at testing`.
 2. In terminal B, wait for the `testing` checkpoint and find the **Node process**, not its npm wrapper (e.g. `pgrep -af 'node --import tsx src/main.ts --demo --pause-at testing'`). Run `kill -KILL <node-pid>`.
@@ -45,6 +57,13 @@ The journal fsyncs and atomically replaces each checkpoint. Proposed bytes are s
 
 ## SonarQube Cloud
 
-`sonar-project.properties` identifies the project and includes the crew and target source and tests. From a clean checkout, run `npm run coverage` to generate `coverage/lcov.info`. With analysis permission and an authenticated SonarScanner on `PATH`, run `sonar-scanner -Dsonar.qualitygate.wait=true`. If using CI/manual analysis with LCOV, configure the project to use that analysis method rather than automatic analysis. The target intentionally contains findings; the actual gate depends on the project's active profile, new-code baseline, and analyzed revision. Scout reads issue status only; it does not run or certify cloud analysis.
+Scout reads open issues for `abhishekrbansode_nightshift-guardian` with optional `SONAR_TOKEN` Bearer auth and falls back to local evidence if the API is unavailable. The saved shift fetched **zero open issue records**; it did **not** check the quality gate. Local fixes do not close cloud issues until reanalysis.
+
+For manual or CI analysis, configure that analysis method in SonarQube Cloud and use an authenticated SonarScanner with analysis permission:
+
+```sh
+npm run coverage
+sonar-scanner -Dsonar.qualitygate.wait=true
+```
 
 Omega references: [39 · Crash-safe workflow](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow), [41 · Nightly scheduled agent](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent), and [52 · Supervise CLI subagents](https://github.com/future-agi/omega/tree/main/examples/cookbook/52-supervise-cli-subagents).

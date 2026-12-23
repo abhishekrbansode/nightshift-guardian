@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { html, markdown } from './briefer.js';
 import { runCrewStep } from './crew.js';
-import { atomicWrite, log, readJson, saveJson } from './journal.js';
+import { atomicWrite, isMissing, log, readJson, saveJson } from './journal.js';
 import { scout } from './scout.js';
 import type { Checkpoint, Phase } from './types.js';
 import { prepare, publish, verify } from './worker.js';
@@ -51,6 +52,23 @@ export async function runShift(options: ShiftOptions): Promise<void> {
     return state.candidate;
   }
 
+  async function reportOptions() {
+    try {
+      return { logText: await readFile(logFile, 'utf8') };
+    } catch (error) {
+      if (!isMissing(error)) throw error;
+      return {};
+    }
+  }
+
+  function writeMarkdown(evidence: { logText?: string }) {
+    return atomicWrite(join(options.home, 'MORNING_REPORT.md'), markdown(state, evidence));
+  }
+
+  function writeHtml(evidence: { logText?: string }) {
+    return atomicWrite(join(options.home, 'morning-report.html'), html(state, evidence));
+  }
+
   async function finish(outcome: 'verified' | 'rolled_back', engine: string, detail: string): Promise<void> {
     state.attempts.push({ finding: current(), outcome, engine, detail });
     await transition(outcome, detail.replaceAll(/\s+/g, ' '));
@@ -61,7 +79,7 @@ export async function runShift(options: ShiftOptions): Promise<void> {
     await persist('Recovery: continuing from the last durable step.');
     if (state.phase === 'reporting_html') {
       // Refresh an already-published report only because recovery added new evidence.
-      await runCrewStep('Morning Briefer', () => atomicWrite(join(options.home, 'MORNING_REPORT.md'), markdown(state)));
+      await runCrewStep('Morning Briefer', async () => writeMarkdown(await reportOptions()));
     }
   } else if (!canResume) {
     await persist('Shift queued.');
@@ -119,15 +137,22 @@ export async function runShift(options: ShiftOptions): Promise<void> {
         await nextFinding();
         break;
       case 'reporting_markdown':
-        await runCrewStep('Morning Briefer', () => atomicWrite(join(options.home, 'MORNING_REPORT.md'), markdown(state)));
+        await runCrewStep('Morning Briefer', async () => writeMarkdown(await reportOptions()));
         await transition('reporting_html', 'Markdown report written.');
         break;
       case 'reporting_html':
-        await runCrewStep('Morning Briefer', () => atomicWrite(join(options.home, 'morning-report.html'), html(state)));
+        await runCrewStep('Morning Briefer', async () => writeHtml(await reportOptions()));
         state.nextTick = Date.now() + state.intervalMs;
         await transition('reported', 'HTML report written.');
         break;
       case 'reported':
+        // The completion line only exists after the initial HTML write. Refresh both
+        // from the real log, also covering restarts between that line and this refresh.
+        await runCrewStep('Morning Briefer', async () => {
+          const evidence = await reportOptions();
+          await writeMarkdown(evidence);
+          await writeHtml(evidence);
+        });
         if (options.demo || state.nextTick >= state.deadline || Date.now() >= state.deadline) {
           if (!options.demo) await wait(Math.max(0, state.deadline - Date.now()));
           return;

@@ -12,6 +12,7 @@
   "scripts": {
     "night-shift": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "demo": "node --import tsx src/main.ts --demo",
+    "render-evidence": "node --import tsx src/render-evidence.ts",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit"

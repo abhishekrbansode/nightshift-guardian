@@ -1,0 +1,90 @@
+2026-12-22T17:23:28.228Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Shift queued.
+2026-12-22T17:23:28.233Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T17:23:29.124Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing fractional-weight · Starting bounded repair.
+2026-12-22T17:23:35.714Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing fractional-weight · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:23:36.741Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing fractional-weight · Tests  6 passed (6)
+2026-12-22T17:23:36.809Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified fractional-weight · Tirion returned a replacement. Tests 6 passed (6)
+2026-12-22T17:23:36.824Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing cutoff-boundary · Starting bounded repair.
+2026-12-22T17:23:44.869Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing cutoff-boundary · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:23:45.720Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing cutoff-boundary · Tests  6 passed (6)
+2026-12-22T17:23:45.731Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified cutoff-boundary · Tirion returned a replacement. Tests 6 passed (6)
+2026-12-22T17:23:45.736Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing tracking-trim · Starting bounded repair.
+2026-12-22T17:23:52.383Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing tracking-trim · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:23:53.045Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing tracking-trim · Tests  5 passed (5)
+2026-12-22T17:23:53.057Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified tracking-trim · Tirion returned a replacement. Tests 5 passed (5)
+2026-12-22T17:23:53.069Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing label-branch · Starting bounded repair.
+2026-12-22T17:23:59.493Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 rolled_back label-branch · Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged.
+2026-12-22T17:23:59.498Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing unused-reservation · Starting bounded repair.
+2026-12-22T17:24:06.248Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 testing unused-reservation · Proposal staged in checkpoint (Tirion).
+2026-12-22T17:24:06.924Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 publishing unused-reservation · Tests  5 passed (5)
+2026-12-22T17:24:06.939Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 verified unused-reservation · Tirion returned a replacement. Tests 5 passed (5)
+2026-12-22T17:24:06.944Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 fixing overcapacity-test · Starting bounded repair.
+2026-12-22T17:24:14.534Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 rolled_back overcapacity-test · Tirion returned a replacement. Proposed replacement did not match the allowlisted edit; not executed. Live source unchanged.
+2026-12-22T17:24:14.539Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T17:24:14.556Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T17:24:14.585Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T17:54:14.657Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T17:54:14.663Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T17:54:15.267Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T17:54:15.288Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T17:54:15.303Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T18:24:15.402Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T18:24:15.407Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T18:24:16.002Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T18:24:16.045Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T18:24:16.079Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T18:54:16.164Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T18:54:16.167Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T18:54:16.737Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T18:54:16.752Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T18:54:16.774Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T19:24:16.864Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T19:24:16.869Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T19:24:17.487Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T19:24:17.505Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T19:24:17.523Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T19:54:17.587Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T19:54:17.592Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T19:54:18.136Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T19:54:18.152Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T19:54:18.172Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T20:24:18.268Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T20:24:18.273Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T20:24:18.814Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T20:24:18.829Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T20:24:18.845Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T20:54:18.940Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T20:54:18.945Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T20:54:19.849Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T20:54:19.864Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T20:54:19.878Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T21:24:19.974Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T21:24:19.979Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T21:24:20.610Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T21:24:20.624Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T21:24:20.642Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T21:54:20.739Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T21:54:20.744Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T21:54:21.368Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T21:54:21.386Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T21:54:21.401Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T22:24:21.499Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T22:24:21.504Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T22:24:22.110Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T22:24:22.128Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T22:24:22.144Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T22:54:22.244Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T22:54:22.250Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T22:54:22.783Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T22:54:22.798Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T22:54:22.816Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T23:24:22.876Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T23:24:22.881Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T23:24:23.469Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T23:24:23.485Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T23:24:23.502Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.
+2026-12-22T23:54:23.601Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 queued · Next scan queued.
+2026-12-22T23:54:23.606Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 scouting · Starting SonarQube and local inspection.
+2026-12-22T23:54:24.154Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_markdown · Queue drained; compiling evidence.
+2026-12-22T23:54:24.178Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reporting_html · Markdown report written.
+2026-12-22T23:54:24.203Z 15fea3c2-d6c8-4b45-9da5-ce5feee003e1 reported · HTML report written.

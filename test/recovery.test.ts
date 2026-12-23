@@ -38,9 +38,14 @@ it('resumes after SIGKILL without scouting or obtaining the saved proposal again
     const log = await readFile(join(options.home, 'runs/demo/runs/night-shift.log'), 'utf8');
     expect(log.match(/Starting SonarQube/g)).toHaveLength(1);
     expect(log.match(/fixing fractional-weight/g)).toHaveLength(1);
-    for (const name of ['MORNING_REPORT.md', 'morning-report.html']) {
-      expect(await readFile(join(options.home, 'runs/demo', name), 'utf8')).toContain('resumed testing');
-    }
+    const reportHome = join(options.home, 'runs/demo');
+    const markdown = await readFile(join(reportHome, 'MORNING_REPORT.md'), 'utf8');
+    const html = await readFile(join(reportHome, 'morning-report.html'), 'utf8');
+    expect(markdown).toContain('resumed testing');
+    expect(markdown).toContain('Completed patrol cycles: **1**');
+    expect(html).toContain('resumed testing');
+    expect(html).toContain('1 completed patrol');
+    expect(html).toContain('reported · HTML report written.');
     expect(await readFile(join(options.root, 'src/dispatch.ts'), 'utf8')).toContain('Math.floor');
   } finally {
     first.child.kill('SIGKILL');
