@@ -10,7 +10,7 @@
 
 **Start with the report:** [Morning Report (HTML)](evidence/overnight-shift/morning-report.html) · [Markdown](evidence/overnight-shift/MORNING_REPORT.md). The HTML puts the before/after diffs and exact Vitest receipts beside each verified fix, explains both rejections, and includes a collapsible timestamped audit trail.
 
-**Verify the run:** [Verified fixes patch](evidence/overnight-shift/verified-fixes.patch) · [Patrol log](evidence/overnight-shift/night-shift.log) · [Checkpoint](evidence/overnight-shift/checkpoint.json).
+**Verify the run:** [Verified fixes patch](evidence/overnight-shift/verified-fixes.patch) · [Patrol log](evidence/overnight-shift/night-shift.log) ([copy under `runs/`](runs/overnight-shift/night-shift.log)) · [Checkpoint](evidence/overnight-shift/checkpoint.json).
 
 `main` keeps `target-app/` at the pre-shift baseline so `npm run demo` works from a fresh install. The patch preserves the exact overnight edits; `npm run render-evidence` regenerates both reports from the saved checkpoint and log without modifying either input.
 

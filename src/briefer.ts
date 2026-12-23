@@ -10,8 +10,31 @@ interface Timeline {
   patrols: number;
 }
 
-const logLine = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))\s+(?:(\S+)\s+)?(queued|scouting|fixing|testing|publishing|verified|rolled_back|reporting_markdown|reporting_html|reported)(?:\s+(\S+))?\s+·\s+(.*)$/;
+const isoTimestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+const phases = new Set(['queued', 'scouting', 'fixing', 'testing', 'publishing', 'verified', 'rolled_back',
+  'reporting_markdown', 'reporting_html', 'reported']);
 const cloudNote = 'Local fixes do not close cloud issues until reanalysis.';
+
+function parseLogLine(line: string) {
+  // Only the timestamp and up to four header tokens are needed; the message is untouched apart from its leading whitespace.
+  const [stamp, first, second, third, fourth] = line.matchAll(/\S+/g);
+  if (stamp?.index !== 0 || !isoTimestamp.test(stamp[0])) return undefined;
+  const timestamp = stamp[0];
+
+  function readEntry(shiftId: string | undefined, phase: string | undefined, finding: string | undefined,
+    separator: RegExpExecArray | undefined) {
+    if (!phase || !phases.has(phase) || separator?.[0] !== '·' || separator.index + 1 >= line.length) return undefined;
+    const message = line.slice(separator.index + 1).trimStart();
+    if (/[\r\n\u2028\u2029]/.test(message)) return undefined;
+    return { timestamp, shiftId, phase, finding, message };
+  }
+
+  // Preserve the original preference for interpreting tokens as shift ID and finding before omitting either.
+  return readEntry(first?.[0], second?.[0], third?.[0], fourth)
+    ?? readEntry(first?.[0], second?.[0], undefined, third)
+    ?? readEntry(undefined, first?.[0], second?.[0], third)
+    ?? readEntry(undefined, first?.[0], undefined, second);
+}
 
 function timelineFromLog(state: Checkpoint, logText?: string): Timeline | undefined {
   const lines: string[] = [];
@@ -19,9 +42,9 @@ function timelineFromLog(state: Checkpoint, logText?: string): Timeline | undefi
   let end = -Infinity;
   let patrols = 0;
   for (const line of logText?.split(/\r?\n/) ?? []) {
-    const match = logLine.exec(line);
-    if (!match) continue;
-    const [, timestamp, shiftId, phase, finding, message] = match;
+    const entry = parseLogLine(line);
+    if (!entry) continue;
+    const { timestamp, shiftId, phase, finding, message } = entry;
     const time = Date.parse(timestamp);
     if ((shiftId && shiftId !== state.id) || !Number.isFinite(time)) continue;
     lines.push(line);
@@ -150,7 +173,7 @@ function timingHtml(state: Checkpoint, timeline?: Timeline): string {
 function auditHtml(timeline?: Timeline): string {
   if (!timeline) return '<p>No timestamped audit entries available for this shift.</p>';
   return `<details><summary>Patrol audit log · ${countLabel(timeline.lines.length, 'line')}</summary>
-  <pre class="audit" tabindex="0"><code>${escapeHtml(timeline.lines.join('\n'))}</code></pre></details>`;
+  <pre class="audit"><code>${escapeHtml(timeline.lines.join('\n'))}</code></pre></details>`;
 }
 
 function statusCards({ recovery, sonar, baseline, approvals }: Briefing): string {

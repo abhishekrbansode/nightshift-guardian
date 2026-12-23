@@ -5,6 +5,7 @@ coverage/
 .scanwork/
 .scannerwork/
 /state/
-/runs/
+/runs/*
+!/runs/overnight-shift/
 /MORNING_REPORT.md
 /morning-report.html
