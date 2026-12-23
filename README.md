@@ -67,3 +67,8 @@ sonar-scanner -Dsonar.qualitygate.wait=true
 ```
 
 Omega references: [39 · Crash-safe workflow](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow), [41 · Nightly scheduled agent](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent), and [52 · Supervise CLI subagents](https://github.com/future-agi/omega/tree/main/examples/cookbook/52-supervise-cli-subagents).
+## AI Tools Used
+
+- **Tirion (`gpt-6.2-sol`):** Built the codebase interactively and ran headless (`tirion --prompt`) as the overnight Worker.
+- **Omega (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`):** Orchestrated the three-agent crew (`Scout`, `Worker`, `Morning Briefer`) and `CommandSubagentRunner` supervision.
+- **Gemini:** Used as a planning, architecture-review, and pre-submission QA collaborator.
